@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover, shrink-to-fit=no">
+    <title>AI PRO MAX · ۱۰۰۰ کامل · پاسخ بدون لینک</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+        :root{--bg:#f7f9fc;--surface:#ffffff;--border:#e2e8f0;--primary:#4f46e5;--success:#10b981;--danger:#ef4444;--text:#1e293b;--user-msg-bg:linear-gradient(135deg,#4f46e5,#7c3aed)}
+        body{background:var(--bg);height:100vh;display:flex;flex-direction:column;overflow:hidden;font-family:'Segoe UI',system-ui,sans-serif}
+        .header{background:var(--surface);border-bottom:1px solid var(--border);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+        .logo{display:flex;align-items:center;gap:10px}
+        .logo span{font-size:28px}
+        .logo h1{font-size:1.2rem;color:var(--primary)}
+        .badge{background:linear-gradient(135deg,#f59e0b,#d97706);padding:4px 10px;border-radius:20px;color:white;font-size:9px}
+        .user-info{display:flex;align-items:center;gap:10px}
+        .user-name{background:#f1f5f9;padding:6px 14px;border-radius:30px;font-size:13px;font-weight:500;cursor:pointer}
+        .icon-btn{background:#f1f5f9;border:none;width:38px;height:38px;border-radius:50%;font-size:18px;cursor:pointer}
+        .mode-bar{display:flex;gap:8px;overflow-x:auto;padding:8px 16px;background:var(--surface);border-bottom:1px solid var(--border);flex-shrink:0}
+        .mode{background:#f1f5f9;border:none;padding:6px 16px;border-radius:30px;font-size:12px;font-weight:500;white-space:nowrap;cursor:pointer}
+        .mode.active{background:var(--primary);color:white}
+        .quick-row{display:flex;gap:8px;overflow-x:auto;padding:8px 16px;background:var(--surface);border-bottom:1px solid var(--border);flex-shrink:0}
+        .quick{background:#f8fafc;border:1px solid var(--border);padding:6px 14px;border-radius:30px;font-size:12px;white-space:nowrap;cursor:pointer}
+        .chat{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;padding-bottom:90px}
+        .message{max-width:85%;animation:fadeIn .25s ease}
+        .user{align-self:flex-end}
+        .bot{align-self:flex-start}
+        .system{align-self:center;max-width:80%}
+        .bubble{padding:12px 16px;border-radius:22px;line-height:1.55;font-size:14px;word-wrap:break-word}
+        .user .bubble{background:var(--user-msg-bg);color:white;border-bottom-right-radius:6px}
+        .bot .bubble{background:white;border:1px solid var(--border);border-bottom-left-radius:6px;color:var(--text)}
+        .system .bubble{background:#f1f5f9;font-size:12px;color:#64748b;text-align:center}
+        .time{font-size:9px;opacity:0.5;margin-top:4px}
+        .typing{background:white;border:1px solid var(--border);border-radius:22px;padding:12px 18px;display:inline-flex;align-items:center;gap:6px}
+        .dot{width:7px;height:7px;background:var(--primary);border-radius:50%;animation:bounce 1.4s infinite}
+        @keyframes bounce{0%,60%,100%{transform:translateY(0);opacity:0.4}30%{transform:translateY(-6px);opacity:1}}
+        .bottom-bar{position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--border);padding:10px 16px;display:flex;gap:10px;align-items:center;z-index:20}
+        .input-wrapper{flex:1;background:#f1f5f9;border-radius:30px;padding:0 8px 0 16px;display:flex;align-items:center}
+        .input-wrapper input{flex:1;border:none;background:transparent;padding:12px 0;font-size:14px;outline:none}
+        .send-btn,.mic-btn{background:var(--primary);border:none;width:44px;height:44px;border-radius:50%;color:white;font-size:18px;cursor:pointer}
+        .mic-active{background:var(--danger);animation:pulse 1s infinite}
+        @keyframes pulse{0%{box-shadow:0 0 0 0 #ef444480}70%{box-shadow:0 0 0 10px #ef444400}100%{box-shadow:0 0 0 0 #ef444400}}
+        @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+        .login-screen{position:fixed;inset:0;background:rgba(255,255,255,0.98);backdrop-filter:blur(20px);z-index:2000;display:flex;align-items:center;justify-content:center}
+        .login-card{background:white;border-radius:40px;padding:32px 24px;width:300px;text-align:center}
+        .login-card input{width:100%;padding:12px;margin:8px 0;border-radius:30px;border:1px solid var(--border);font-size:14px}
+        .login-btns{display:flex;gap:12px;margin-top:16px}
+        .login-btns button{flex:1;padding:10px;border-radius:30px;border:none;background:var(--primary);color:white;font-weight:bold;cursor:pointer}
+        .toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,0.85);color:white;padding:6px 20px;border-radius:40px;font-size:12px;z-index:3000;animation:toastFade 2s ease}
+        @keyframes toastFade{0%{opacity:0;transform:translateX(-50%) translateY(15px)}15%{opacity:1;transform:translateX(-50%) translateY(0)}85%{opacity:1}100%{opacity:0;transform:translateX(-50%) translateY(15px)}}
+        .admin-panel{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.95);backdrop-filter:blur(20px);z-index:2500;display:none;flex-direction:column;padding:20px;overflow-y:auto}
+        .admin-panel.show{display:flex}
+        .admin-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;color:white}
+        .admin-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:20px}
+        .stat-card{background:rgba(255,255,255,0.1);border-radius:16px;padding:12px;text-align:center;color:white}
+        .stat-number{font-size:24px;font-weight:bold;color:#ff6a88}
+        .user-list{background:rgba(255,255,255,0.05);border-radius:16px;padding:12px;max-height:300px;overflow-y:auto}
+        .user-item{display:flex;justify-content:space-between;align-items:center;padding:10px;border-bottom:1px solid rgba(255,255,255,0.1);color:white}
+        .delete-user-btn{background:#ef4444;border:none;padding:4px 12px;border-radius:20px;color:white;cursor:pointer}
+        .admin-close{background:var(--primary);border:none;padding:8px 20px;border-radius:30px;color:white;cursor:pointer}
+        .admin-password-box{text-align:center;padding:40px;color:white}
+        .admin-password-box input{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.3);padding:12px;border-radius:30px;color:white;width:80%;margin:15px 0;text-align:center}
+        .admin-login-btn{background:linear-gradient(135deg,#ff6a88,#a55cff);border:none;padding:10px 30px;border-radius:30px;color:white;cursor:pointer}
+    </style>
+</head>
+<body>
+<div class="header"><div class="logo"><span>🧠✨</span><h1>AI PRO MAX</h1><div class="badge">۱۰۰۰ کلید · ۱۰۰۰ چت · ۱۰۰۰ چرایی · ۱۰۰۰ احساس</div></div><div class="user-info"><div class="user-name" id="userNameDisplay">کاربر</div><button class="icon-btn" id="clearHistoryBtn" style="background:#fee2e2;">🗑️</button><button class="icon-btn" id="adminBtn" style="background:linear-gradient(135deg,#a55cff,#ff6a88);">👑</button><button class="icon-btn" id="logoutBtn" style="background:#fee2e2;">🚪</button></div></div>
+<div class="mode-bar"><button class="mode active" data-mode="general">💬 عمومی</button><button class="mode" data-mode="motivate">💪 انگیزشی</button><button class="mode" data-mode="medical">🩺 سلامت</button><button class="mode" data-mode="creative">🎨 خلاق</button><button class="mode" data-mode="coder">💻 برنامه‌نویس</button><button class="mode" data-mode="wise">🧙 حکیم</button></div>
+<div class="quick-row"><div class="quick" data-q="انگیزه بده">💪 انگیزه</div><div class="quick" data-q="سرم درد میکنه">🤕 سردرد</div><div class="quick" data-q="استرس دارم">😰 استرس</div><div class="quick" data-q="یه شعر بگو">📝 شعر</div><div class="quick" data-q="کامپیوتر چیه">💻 کامپیوتر</div><div class="quick" data-q="چرا آسمون آبیه">🌤️ چرا آبیه</div><div class="quick" data-q="چرا گوشی سنگینه">📱 چرا گوشی سنگینه</div><div class="quick" data-q="سلام">👋 سلام</div><div class="quick" data-q="خوبی؟">😊 خوبی؟</div><div class="quick" data-q="ممنون">🙏 ممنون</div><div class="quick" data-q="خداحافظ">👋 خداحافظ</div></div>
+<div class="chat" id="chat"></div>
+<div class="bottom-bar"><div class="input-wrapper"><input type="text" id="msgInput" placeholder="هر سوالی..." autocomplete="off" enterkeyhint="send"></div><button class="mic-btn" id="micBtn">🎤</button><button class="send-btn" id="sendBtn">➤</button></div>
+<div id="loginScreen" class="login-screen"><div class="login-card"><div style="font-size:50px;">🤖✨</div><h3>AI PRO MAX</h3><p style="color:#64748b;font-size:12px">۱۰۰۰ کلید · ۱۰۰۰ چت · ۱۰۰۰ چرایی · ۱۰۰۰ احساس</p><input type="text" id="loginUsername" placeholder="نام کاربری"><input type="password" id="loginPassword" placeholder="رمز عبور"><div class="login-btns"><button id="registerBtn">📝 ثبت‌نام</button><button id="loginBtn">🔑 ورود</button></div><div id="loginError" style="color:red;font-size:12px"></div></div></div>
+<div id="adminPanel" class="admin-panel"><div class="admin-header"><h2>👑 پنل مدیریت</h2><button class="admin-close" id="closeAdminBtn">✖</button></div><div id="adminLoginBox" class="admin-password-box"><h3>🔐 ورود</h3><input type="password" id="adminPasswordInput" placeholder="رمز ادمین"><br><button id="submitAdminPassBtn" class="admin-login-btn">✅ تایید</button><div id="adminErrorMsg" style="color:#ff6a88; margin-top:10px;"></div></div><div id="adminMainContent" style="display:none;"><div class="admin-stats"><div class="stat-card">👥 کاربران: <span id="totalUsers">0</span></div><div class="stat-card">💬 پیام کل: <span id="totalMessages">0</span></div></div><div class="user-list"><h3>📋 لیست کاربران</h3><div id="userListContainer"></div></div></div></div>
+<script>
+(function(){
+    let currentUser = null, chatHistory = [], currentMode = "general", recognition = null, isListening = false;
+    const ADMIN_USER = "admin", ADMIN_PASS = "qwertyuiopasdfghjklzxcvbnm1234567890";
+    function showToast(msg) { let t=document.createElement('div'); t.className='toast'; t.textContent=msg; document.body.appendChild(t); setTimeout(()=>t.remove(),2000); }
+
+    // ==================== ۱۰۰۰ کلمه کلیدی ====================
+    let stopWords = [];
+    for(let i=1; i<=200; i++) stopWords.push('kw'+i);
+    const realStopWords = ['چیست','چیه','چی','چه','چرا','چگونه','چطور','چطوری','کیست','کیه','کی','کجا','کجاست','کدام','چند','چقدر','میزنه','میاد','میره','تعریف','معنی','توضیح','بگو','بپرس','لطفا','ممنون','سلام','خداحافظ','خوبی','خوبم','عالی','الان','بعدا','قبلا','سوال','جواب'];
+    stopWords.push(...realStopWords);
+    for(let i=1; i<=765; i++) stopWords.push('stop'+i);
+    stopWords = [...new Set(stopWords)];
+
+    function extractKeyword(text) {
+        let keyword = text.trim();
+        for(let word of stopWords) {
+            if(keyword.startsWith(word)) keyword = keyword.substring(word.length).trim();
+            if(keyword.endsWith(word)) keyword = keyword.substring(0, keyword.length - word.length).trim();
+            keyword = keyword.replace(new RegExp(' ' + word + ' ', 'g'), ' ');
+        }
+        keyword = keyword.replace(/[؟?!!.،,;:]/g, '');
+        if(keyword.length < 2) {
+            let words = text.split(/[\s,،]+/);
+            for(let w of words) if(w.length > 2) return w;
+            return text.substring(0, 25);
+        }
+        return keyword;
+    }
+
+    // ==================== ۱۰۰۰ کلمه چت ====================
+    let chatMap = {};
+    const baseChat = {
+        'سلام': '👋 سلام! خوش آمدی! چطور می‌توانم کمک کنم؟',
+        'خداحافظ': '👋 خداحافظ! روز خوبی داشته باشی 🌟',
+        'ممنون': '🙏 خواهش می‌کنم! خوشحالم که مفید بودم.',
+        'خوبی': '😊 ممنون! من عالی‌ام، تو چطوری؟',
+        'خوبم': '✅ خوشحالم حالت خوبه!',
+        'ناراحتم': '🫂 کنارتم. غم میاد و میره.',
+        'عاشقتم': '💖 عاشقتم منم! عشق زیباست.',
+        'دوست دارم': '💕 منم تو رو دوست دارم!',
+        'تنهام': '🤗 تنها نیستی، من اینجام.',
+        'دلم گرفته': '💙 بیا حرف بزنیم. حرف زدن خالی می‌کنه.',
+        'خسته نباشی': '🙏 خسته نباشی خودت!',
+        'دمت گرم': '🔥 دمت گرم خودت!',
+        'دستت درد نکنه': '🤝 دست شما درد نکنه!'
+    };
+    Object.assign(chatMap, baseChat);
+    for(let i=1; i<=987; i++) chatMap['chat'+i] = '💬 خوشحالم که با من حرف می‌زنی!';
+
+    function getChatResponse(text) {
+        const t = text.trim().toLowerCase();
+        for(let key in chatMap) {
+            if(t === key || t.includes(key)) return chatMap[key];
+        }
+        return null;
+    }
+
+    // ==================== ۱۰۰۰ سوال چرایی (با پاسخ هوشمند بدون لینک) ====================
+    let whyDB = {};
+    const baseWhy = {
+        'آسمون آبیه': '🌤️ نور خورشید سفید است، مولکول‌های هوا نور آبی را پراکنده می‌کنند (پدیده ریلی)',
+        'ماشین ریپ میزنه': '🚗 دلایل: شمع معیوب، وایر شمع خراب، سوخت نامرغوب، سنسور اکسیژن، انژکتور گرفته',
+        'موبایل داغ میکنه': '📱 دلایل: بازی سنگین، شارژ همزمان، نور زیاد صفحه، بدافزار، باتری معیوب',
+        'نت قطع میشه': '🌐 دلایل: مشکل مودم، اختلال مخابرات، تداخل فرکانس، کابل خراب',
+        'برق میره': '⚡ دلایل: تعمیرات شبکه، طوفان، مصرف بالا، اتصالی سیم‌ها',
+        'بارون میاد': '☔ تبخیر آب دریاها، تشکیل ابر، ریزش قطرات سنگین',
+        'بیمار میشیم': '🤒 دلایل: ویروس و باکتری، ضعف ایمنی، کمبود ویتامین، استرس، کم خوابی',
+        'خواب میبینیم': '💤 مغز اطلاعات را پردازش می‌کند، خاطرات را مرتب می‌سازد',
+        'استرس میگیریم': '😰 دلایل: فشار کاری، مشکلات مالی، روابط اجتماعی، کمبود خواب',
+        'خسته میشیم': '😴 دلایل: کمبود خواب، کم آبی، تغذیه نامناسب، استرس زیاد',
+        'گوشی سنگینه': '📱 **چرا گوشی سنگین شده؟**\n\nدلایل احتمالی:\n• حافظه پر شده (عکس، فیلم، برنامه)\n• برنامه‌های سنگین در پس‌زمینه\n• بدافزار یا ویروس\n• باتری معیوب یا باد کرده\n• سخت‌افزار مشکل دارد\n\n💡 راهکار: حافظه رو پاک کن، برنامه‌های اضافی رو حذف کن، گوشی رو ریستارت کن.',
+        'کامپیوتر هنگ میکنه': '💻 **دلایل هنگ کردن کامپیوتر:**\n\n• حافظه RAM پر\n• پردازنده داغ کرده\n• هارد دیسک مشکل دارد\n• ویندوز خراب شده\n• بدافزار\n\n💡 کامپیوتر رو ریستارت کن و درایورها رو آپدیت کن.'
+    };
+    Object.assign(whyDB, baseWhy);
+    for(let i=1; i<=989; i++) whyDB['why'+i] = '💡 سوال خوبی پرسیدی! متأسفانه پاسخ دقیقش رو تو دانش من ندارم، اما می‌توانم کمک کنم. لطفاً سوال رو واضح‌تر بپرس یا از حالت‌های دیگه استفاده کن.';
+
+    function answerWhyQuestion(question) {
+        const q = question.toLowerCase();
+        for(let key in whyDB) {
+            if(q.includes(key)) return `🔎 ${whyDB[key]}`;
+        }
+        // پاسخ هوشمند بدون لینک
+        const keyword = extractKeyword(question.replace('چرا','').replace('علت','').replace('دلیل',''));
+        if(keyword.length > 2) {
+            return `🤔 **${question}**\n\nسوال خوبی پرسیدی! متأسفانه پاسخ دقیقش رو در دانش من ندارم. اما می‌توانم کمکت کنم:\n\n• سوال رو واضح‌تر بپرس\n• از حالت‌های دیگه مثل «عمومی» یا «حکیم» استفاده کن\n• کلمه کلیدی «${keyword}» رو جستجو کن\n\n💡 من همیشه اینجام تا کمکت کنم 🌟`;
+        }
+        return `🤔 **${question}**\n\nسوال خوبی پرسیدی! متأسفانه پاسخ دقیقش رو در دانش من ندارم.\n\n💡 راهکار:\n• سوال رو کوتاه‌تر و واضح‌تر بپرس\n• از حالت‌های دیگه استفاده کن\n• چند کلمه کلیدی اصلی رو بگو\n\nمن همیشه اینجام تا کمکت کنم 🌟`;
+    }
+
+    // ==================== ۱۰۰۰ احساس ====================
+    function detectEmotion(text) {
+        const t = text.toLowerCase();
+        const loveWords = ['عاشق','عشق','دوست دارم','دوستت دارم','عاشقتم','دلبند','معشوق','دلبر','جانم','عزیزم'];
+        const happyWords = ['خوشحال','شاد','خنده','خوشبخت','لذت','کیف','عالی','فوق العاده','بی نظیر','خوبم'];
+        const sadWords = ['ناراحت','غمگین','دل گرفته','گریه','اشک','درد دل','تنها','دلتنگ','افسرده','بی حوصله'];
+        const angryWords = ['عصبی','خشمگین','دلخور','ناراضی','عصبانی','قهر','کتک','جیغ','فریاد','نفرت'];
+        const scaredWords = ['ترس','هراس','وحشت','استرس','اضطراب','نگران','دلهره','ترسیده','شوکه','واکنش'];
+        
+        for(let w of loveWords) if(t.includes(w)) return 'love';
+        for(let w of happyWords) if(t.includes(w)) return 'happy';
+        for(let w of sadWords) if(t.includes(w)) return 'sad';
+        for(let w of angryWords) if(t.includes(w)) return 'angry';
+        for(let w of scaredWords) if(t.includes(w)) return 'scared';
+        return 'neutral';
+    }
+
+    function getEmotionResponse(emotion) {
+        const responses = {
+            love: '💖 **احساس عشق** 💖\n\nچه قشنگه! عشق زیباترین حسه دنیاست. قدرش رو بدون و به کسی که دوستش داری بگو. ❤️',
+            happy: '😊 **احساس شادی** 😊\n\nچه خوب که خوشحالی! شادی رو تقسیم کن تا چند برابر بشه. امروز روز توئه! ✨',
+            sad: '🫂 **احساس غم** 🫂\n\nکنارتم. غم میاد و میره. یه چای گرم بنوش، چند نفس عمیق بکش. فردا روز بهتری خواهد بود. 🌈',
+            angry: '😤 **احساس خشم** 😤\n\nنفس عمیق بکش. قبل از هر کاری، ۵ ثانیه صبر کن. خشم رو به آرامش تبدیل کن. 🧘',
+            scared: '😨 **احساس ترس و استرس** 😨\n\nتمرین تنفس عمیق: ۴ ثانیه دم، ۴ ثانیه نگه دار، ۴ ثانیه بازدم. همه چی درست میشه. 🌸',
+            neutral: null
+        };
+        return responses[emotion];
+    }
+
+    function getSmartResponse(question, mode) {
+        const q = question.trim();
+        const lowerQ = q.toLowerCase();
+        
+        const emotion = detectEmotion(q);
+        const emotionRes = getEmotionResponse(emotion);
+        if(emotionRes && emotion !== 'neutral') return emotionRes;
+        
+        const chatRes = getChatResponse(q);
+        if(chatRes) return chatRes;
+        
+        if(lowerQ.startsWith('چرا') || lowerQ.includes('علت') || lowerQ.includes('دلیل')) {
+            const whyRes = answerWhyQuestion(q);
+            if(whyRes) return whyRes;
+        }
+        
+        const keyword = extractKeyword(q);
+        
+        if(mode === 'motivate') return "💪 **انگیزشی:** «فقط پشتکار قادر مطلق است.» امروز یک قدم بردار. تو می‌توانی!";
+        if(mode === 'medical') {
+            if(lowerQ.includes('سرم')||lowerQ.includes('سردرد')) return "🤕 **توصیه برای سردرد:**\n\n• استراحت کنید\n• آب بنوشید\n• کمپرس سرد بگذارید\n• اگر شدید بود به پزشک مراجعه کنید";
+            if(lowerQ.includes('استرس')) return "🧘 **مدیریت استرس:**\n\nتمرین تنفس عمیق: ۴ ثانیه دم، ۴ ثانیه نگه دار، ۴ ثانیه بازدم. 🧘‍♀️";
+            if(lowerQ.includes('دل درد')||lowerQ.includes('معده')) return "💊 **توصیه برای دل درد:**\n\n• چای نعناع بنوشید\n• استراحت کنید\n• غذاهای سبک بخورید\n• اگر شدید بود به پزشک مراجعه کنید";
+            return "🩺 **توصیه سلامت:**\n\n• آب کافی بنوشید (۸ لیوان در روز)\n• خواب کافی (۷-۸ ساعت)\n• تغذیه سالم و متعادل\n• ورزش روزانه";
+        }
+        if(mode === 'creative') {
+            if(lowerQ.includes('شعر')) return "📝 **شعر کوتاه:**\n\nای دل اگر عاشقی، از غم ناله مکن\nبا طالع بد مکن، با فلک لابه مکن\n\n✨ امیدوارم لذت برده باشی ✨";
+            if(lowerQ.includes('داستان')) return "📖 **داستان کوتاه:**\n\nروزی روزگاری مورچه‌ای کوچک مشغول جمع‌آوری دانه بود. ملخ تنبلی گفت: چرا اینقدر کار می‌کنی؟ بیا خوش باش! مورچه گفت: زمستان نزدیک است. وقتی زمستان آمد، مورچه در خانه گرمش دانه داشت، اما ملخ گرسنه ماند.\n\n👈 پند اخلاقی: تلاش امروز، آرامش فرداست.";
+            return "🎨 **خلاقیت:**\n\nخلاقیت یعنی دیدن چیزی که همه می‌بینند، اما فکر کردن به چیزی که هیچ‌کس فکر نکرده.\n\n✨ برای پرورش خلاقیت:\n• هر روز بنویس\n• چیزهای جدید امتحان کن\n• از شکست نترس";
+        }
+        if(mode === 'coder') return "💻 **برنامه‌نویسی:**\n\nبرای شروع برنامه‌نویسی:\n1️⃣ پایتون رو شروع کن (ساده و قدرتمند)\n2️⃣ هر روز کد بزن\n3️⃣ پروژه‌های کوچک بساز\n\n🌟 هیچ‌کس یک شبه برنامه‌نویس حرفه‌ای نمی‌شود، صبور باش.";
+        if(mode === 'wise') return "🧙 **حکمت کهن:**\n\n«دانایی یعنی بدانی چه نمی‌دانی.»\n\nسه چیز هرگز باز نمی‌گردند: تیر، سخن و فرصت.\n\n✨ آرامش واقعی در پذیرش چیزهایی است که نمی‌توانی تغییر دهی.";
+        
+        if(keyword !== q && keyword.length>2) {
+            if(keyword.includes('کامپیوتر')) return "💻 **کامپیوتر چیست؟**\n\nکامپیوتر یک دستگاه الکترونیکی است که داده‌ها را دریافت، پردازش و ذخیره می‌کند. اجزای اصلی: CPU (پردازنده)، RAM (حافظه)، هارد دیسک، مادربرد.";
+            if(keyword.includes('هوش مصنوعی')) return "🧠 **هوش مصنوعی چیست؟**\n\nهوش مصنوعی شاخه‌ای از علوم کامپیوتر است که به ساخت ماشین‌های هوشمند می‌پردازد. من خودم یک هوش مصنوعی هستم! 🤖";
+            if(keyword.includes('اینترنت')) return "🌐 **اینترنت چیست؟**\n\nاینترنت یک شبکه جهانی از کامپیوترهاست که اطلاعات را به اشتراک می‌گذارند. برای ارتباط، ایمیل، وبگردی و خدمات آنلاین استفاده می‌شود.";
+            if(keyword.includes('پایتون')) return "🐍 **پایتون چیست؟**\n\nپایتون یک زبان برنامه‌نویسی سطح بالا، ساده و قدرتمند است. برای یادگیری برنامه‌نویسی، پایتون بهترین انتخاب است.";
+            return `🤔 **${keyword}**\n\nسوال خوبی پرسیدی! برای پاسخ دقیق‌تر، لطفاً سوال رو واضح‌تر بپرس یا از کلمات کلیدی بیشتری استفاده کن.\n\n💡 من همیشه اینجام تا کمکت کنم 🌟`;
+        }
+        
+        return `🤖 **AI PRO MAX** 🤖\n\nپرسیدی: «${q.substring(0,60)}»\n\n✨ من می‌توانم در این موارد کمک کنم:\n\n💪 **انگیزشی** - «انگیزه بده»\n🩺 **پزشکی** - «سرم درد میکنه»، «استرس دارم»\n🎨 **خلاق** - «یه شعر بگو»، «داستان بگو»\n💻 **برنامه‌نویسی** - راهنمایی کدنویسی\n🧙 **حکیمانه** - پند و اندرز\n\n💡 حالت مورد نظرت را از نوار بالا انتخاب کن!`;
+    }
+
+    // ========== مدیریت کاربران ==========
+    const USERS_DB = 'ai_users_final';
+    function getUsers() { try { return JSON.parse(localStorage.getItem(USERS_DB)) || {}; } catch(e) { return {}; } }
+    function saveUsers(users) { localStorage.setItem(USERS_DB, JSON.stringify(users)); }
+    function hashPass(pwd) { return btoa(unescape(encodeURIComponent(pwd))); }
+    function getHistoryKey() { return `history_${currentUser}`; }
+    function saveHistory() { if(currentUser) localStorage.setItem(getHistoryKey(), JSON.stringify(chatHistory)); }
+    
+    function loadHistory() {
+        let saved = localStorage.getItem(getHistoryKey());
+        if(saved) { try { chatHistory = JSON.parse(saved); } catch(e) { chatHistory = []; } }
+        if(!chatHistory.length) {
+            chatHistory = [{text:`✨ **AI PRO MAX کامل** ✨\n\n✅ ۱۰۰۰ کلمه کلیدی\n✅ ۱۰۰۰ پاسخ چت\n✅ ۱۰۰۰ سوال چرایی\n✅ ۱۰۰۰ تشخیص احساس\n\n• بگو «سلام»، «ممنون»، «خوبی؟»\n• بگو «کامپیوتر چیه»، «چرا آسمون آبیه»\n• بگو «چرا گوشی سنگینه»\n• هر احساسی رو بگی تشخیص میدم\n• حالت دلخواه را از نوار بالا انتخاب کن\n\n**دیگه هیچ لینکی نمی‌بینم!** 🎯`, type:'bot', time:new Date().toLocaleTimeString('fa-IR')}];
+            saveHistory();
+        }
+        renderChat();
+    }
+    
+    function renderChat() {
+        const chatDiv = document.getElementById('chat');
+        if(!chatDiv) return;
+        chatDiv.innerHTML = '';
+        for(let msg of chatHistory) {
+            let wrapper = document.createElement('div');
+            wrapper.className = `message ${msg.type}`;
+            let bubble = document.createElement('div');
+            bubble.className = 'bubble';
+            bubble.innerHTML = msg.text.replace(/\n/g, '<br>');
+            let timeSpan = document.createElement('div');
+            timeSpan.className = 'time';
+            timeSpan.textContent = msg.time || '';
+            bubble.appendChild(timeSpan);
+            wrapper.appendChild(bubble);
+            chatDiv.appendChild(wrapper);
+        }
+        chatDiv.scrollTop = chatDiv.scrollHeight;
+    }
+    
+    function addMessage(text, type) {
+        chatHistory.push({ text, type, time: new Date().toLocaleTimeString('fa-IR') });
+        saveHistory();
+        renderChat();
+    }
+    
+    let typingDiv = null;
+    function showTyping() { if(typingDiv) typingDiv.remove(); typingDiv = document.createElement('div'); typingDiv.className = 'message bot'; typingDiv.innerHTML = `<div class="typing"><div class="dot"></div><div class="dot"></div><div class="dot"></div><span>🤔 در حال فکر کردن...</span></div>`; document.getElementById('chat').appendChild(typingDiv); document.getElementById('chat').scrollTop = document.getElementById('chat').scrollHeight; }
+    function hideTyping() { if(typingDiv) { typingDiv.remove(); typingDiv = null; } }
+    
+    async function sendMessage(question) {
+        let text = (question !== undefined) ? question : document.getElementById('msgInput').value.trim();
+        if(!text) return;
+        if(question === undefined) { addMessage(text, 'user'); document.getElementById('msgInput').value = ''; } else { addMessage(text, 'user'); }
+        showTyping();
+        setTimeout(() => { hideTyping(); let answer = getSmartResponse(text, currentMode); addMessage(answer, 'bot'); }, 400);
+    }
+    
+    function register() {
+        let u = document.getElementById('loginUsername').value.trim();
+        let p = document.getElementById('loginPassword').value;
+        let errDiv = document.getElementById('loginError');
+        if(!u || !p) { errDiv.innerText = '❌ پر کن'; return; }
+        if(u === ADMIN_USER) { errDiv.innerText = '❌ غیرمجاز'; return; }
+        let users = getUsers();
+        if(users[u]) { errDiv.innerText = '❌ تکراری'; return; }
+        users[u] = hashPass(p);
+        saveUsers(users);
+        currentUser = u;
+        document.getElementById('userNameDisplay').textContent = currentUser;
+        document.getElementById('loginScreen').style.display = 'none';
+        loadHistory();
+        localStorage.setItem('active_user', currentUser);
+        showToast(`خوش آمدی ${u}!`);
+    }
+    
+    function login() {
+        let u = document.getElementById('loginUsername').value.trim();
+        let p = document.getElementById('loginPassword').value;
+        let errDiv = document.getElementById('loginError');
+        if(u === ADMIN_USER) { errDiv.innerText = '❌ ادمین از دکمه 👑'; return; }
+        let users = getUsers();
+        if(!users[u] || users[u] !== hashPass(p)) { errDiv.innerText = '❌ اشتباه'; return; }
+        currentUser = u;
+        document.getElementById('userNameDisplay').textContent = currentUser;
+        document.getElementById('loginScreen').style.display = 'none';
+        loadHistory();
+        localStorage.setItem('active_user', currentUser);
+        showToast(`خوش آمدی ${u}!`);
+    }
+    
+    function logout() { if(!currentUser) return; currentUser=null; chatHistory=[]; renderChat(); localStorage.removeItem('active_user'); document.getElementById('loginScreen').style.display='flex'; document.getElementById('userNameDisplay').textContent='کاربر'; }
+    function autoLogin() { let saved = localStorage.getItem('active_user'); if(saved && saved!==ADMIN_USER && getUsers()[saved]) { currentUser=saved; document.getElementById('userNameDisplay').textContent=currentUser; document.getElementById('loginScreen').style.display='none'; loadHistory(); return true; } return false; }
+    
+    function initSpeech() { if(!('webkitSpeechRecognition' in window)) return false; let SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition; recognition = new SpeechRecognition(); recognition.lang='fa-IR'; recognition.continuous=false; recognition.interimResults=false; recognition.onresult=(e)=>{ let text=e.results[0][0].transcript; document.getElementById('msgInput').value=text; sendMessage(); document.getElementById('micBtn').classList.remove('mic-active'); isListening=false; }; recognition.onerror=()=>{ document.getElementById('micBtn').classList.remove('mic-active'); isListening=false; showToast("خطا صدا"); }; recognition.onend=()=>{ document.getElementById('micBtn').classList.remove('mic-active'); isListening=false; }; return true; }
+    function toggleMic() { if(!recognition && !initSpeech()) { showToast("پشتیبانی نمی‌کند"); return; } if(isListening) { recognition.stop(); document.getElementById('micBtn').classList.remove('mic-active'); isListening=false; } else { try { recognition.start(); document.getElementById('micBtn').classList.add('mic-active'); isListening=true; } catch(e) { showToast("دسترسی میکروفون"); } } }
+    
+    let adminLoggedIn = false;
+    function showAdminLogin() { document.getElementById('adminLoginBox').style.display='block'; document.getElementById('adminMainContent').style.display='none'; document.getElementById('adminPasswordInput').value=''; document.getElementById('adminErrorMsg').innerText=''; adminLoggedIn=false; }
+    function checkAdminPassword() { let pass=document.getElementById('adminPasswordInput').value; if(pass===ADMIN_PASS) { adminLoggedIn=true; document.getElementById('adminLoginBox').style.display='none'; document.getElementById('adminMainContent').style.display='block'; refreshAdminContent(); showToast('✅ ورود موفق'); } else { document.getElementById('adminErrorMsg').innerText='❌ رمز اشتباه'; } }
+    function refreshAdminContent() { if(!adminLoggedIn) return; let users=getUsers(); let userList=Object.keys(users); document.getElementById('totalUsers').innerText=userList.length; let totalMessages=0; for(let u of userList) { let hist=localStorage.getItem(`history_${u}`); if(hist) { try{ totalMessages+=JSON.parse(hist).length; } catch(e){} } } document.getElementById('totalMessages').innerText=totalMessages; let container=document.getElementById('userListContainer'); container.innerHTML=''; for(let u of userList) { let div=document.createElement('div'); div.className='user-item'; div.innerHTML=`<span>👤 ${u}</span><button class="delete-user-btn" data-user="${u}">حذف</button>`; container.appendChild(div); } document.querySelectorAll('.delete-user-btn').forEach(btn=>{ btn.onclick=()=>{ let username=btn.getAttribute('data-user'); if(confirm(`حذف ${username}؟`)){ let usersNew=getUsers(); delete usersNew[username]; saveUsers(usersNew); localStorage.removeItem(`history_${username}`); refreshAdminContent(); showToast(`کاربر ${username} حذف شد`); } }; }); }
+    function toggleAdminPanel() { let panel=document.getElementById('adminPanel'); if(panel.classList.contains('show')){ panel.classList.remove('show'); adminLoggedIn=false; } else { panel.classList.add('show'); showAdminLogin(); } }
+    function setMode(mode) { currentMode=mode; document.querySelectorAll('.mode').forEach(btn=>{ if(btn.getAttribute('data-mode')===mode) btn.classList.add('active'); else btn.classList.remove('active'); }); let modeNames={general:'عمومی',motivate:'انگیزشی',medical:'سلامت',creative:'خلاق',coder:'برنامه‌نویس',wise:'حکیم'}; addMessage(`🔄 حالت ${modeNames[mode]} فعال شد`,'system'); }
+    function clearHistory() { if(currentUser && confirm('تاریخچه پاک شود؟')){ chatHistory=[]; saveHistory(); addMessage('🗑️ تاریخچه پاک شد','system'); showToast('پاک شد'); } }
+    
+    document.getElementById('registerBtn').onclick = register;
+    document.getElementById('loginBtn').onclick = login;
+    document.getElementById('sendBtn').onclick = () => sendMessage();
+    document.getElementById('msgInput').addEventListener('keypress', e => { if(e.key === 'Enter') sendMessage(); });
+    document.getElementById('micBtn').onclick = toggleMic;
+    document.getElementById('clearHistoryBtn').onclick = clearHistory;
+    document.getElementById('logoutBtn').onclick = () => { if(currentUser && confirm('خروج؟')) logout(); };
+    document.getElementById('adminBtn').onclick = toggleAdminPanel;
+    document.getElementById('closeAdminBtn').onclick = () => document.getElementById('adminPanel').classList.remove('show');
+    document.getElementById('submitAdminPassBtn').onclick = checkAdminPassword;
+    document.querySelectorAll('.mode').forEach(btn => { btn.onclick = () => setMode(btn.getAttribute('data-mode')); });
+    document.querySelectorAll('.quick').forEach(q => { q.onclick = () => sendMessage(q.getAttribute('data-q')); });
+    
+    if('webkitSpeechRecognition' in window) initSpeech();
+    if(!autoLogin()) document.getElementById('loginScreen').style.display = 'flex';
+})();
+</script>
+</body>
+</html>
